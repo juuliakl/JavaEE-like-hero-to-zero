@@ -1,0 +1,12 @@
+package de.likeherotozero.repository;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import de.likeherotozero.model.Country;
+import de.likeherotozero.model.EmissionRecord;
+
+public interface EmissionRecordRepository extends JpaRepository<EmissionRecord, Long> {
+    Optional<EmissionRecord> findFirstByCountryOrderByReportingYearDesc(Country country);
+}
