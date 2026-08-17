@@ -8,5 +8,41 @@
 <body>
     <h1>Like Hero To Zero</h1>
     <p>Informationen zu weltweiten CO₂-Emissionen</p>
+
+    <form method="get" action="/">
+        <input
+            type="search"
+            name="search"
+            th:value="${searchTerm}"
+            placeholder="Land oder Ländercode suchen">
+
+        <button type="submit">Suchen</button>
+        <a href="/">Zurücksetzen</a>
+    </form>
+
+    <p th:if="${#lists.isEmpty(emissions)}">
+        Für die Suche wurden keine Länder mit Emissionsdaten gefunden.
+    </p>
+
+    <table th:unless="${#lists.isEmpty(emissions)}">
+        <thead>
+            <tr>
+                <th>Land</th>
+                <th>Code</th>
+                <th>Berichtsjahr</th>
+                <th>CO₂-Ausstoß (kt)</th>
+                <th>Quelle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="emission : ${emissions}">
+                <td th:text="${emission.country.name}"></td>
+                <td th:text="${emission.country.code}"></td>
+                <td th:text="${emission.reportingYear}"></td>
+                <td th:text="${emission.emissionKt}"></td>
+                <td th:text="${emission.source}"></td>
+            </tr>
+        </tbody>
+    </table>
 </body>
 </html>

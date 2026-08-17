@@ -2,6 +2,7 @@ package de.likeherotozero.service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.ArrayList;
 
 import org.springframework.stereotype.Service;
 
@@ -43,5 +44,16 @@ public class EmissionService {
         }
 
         return countryRepository.findByNameContainingIgnoreCaseOrderByNameAsc(cleanedSearchTerm);
+    }
+
+    public List<EmissionRecord> getLatestEmissions(String searchTerm) {
+        List<EmissionRecord> latestEmissions = new ArrayList<>();
+
+        for (Country country : searchCountries(searchTerm)) {
+            getLatestEmissionForCountry(country)
+                    .ifPresent(latestEmissions::add);
+        }
+
+        return latestEmissions;
     }
 }
