@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Like Hero To Zero</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 <body>
     <h1>Like Hero To Zero</h1>
@@ -24,25 +25,27 @@
         Für die Suche wurden keine Länder mit Emissionsdaten gefunden.
     </p>
 
-    <table th:unless="${#lists.isEmpty(emissions)}">
-        <thead>
-            <tr>
-                <th>Land</th>
-                <th>Code</th>
-                <th>Berichtsjahr</th>
-                <th>CO₂-Ausstoß (kt)</th>
-                <th>Quelle</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="emission : ${emissions}">
-                <td th:text="${emission.country.name}"></td>
-                <td th:text="${emission.country.code}"></td>
-                <td th:text="${emission.reportingYear}"></td>
-                <td th:text="${emission.emissionKt}"></td>
-                <td th:text="${emission.source}"></td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="table-wrapper" th:unless="${#lists.isEmpty(emissions)}">
+        <table>
+            <thead>
+                <tr>
+                    <th>Land</th>
+                    <th>Code</th>
+                    <th>Berichtsjahr</th>
+                    <th>CO₂-Ausstoß (kt)</th>
+                    <th>Quelle</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="emission : ${emissions}">
+                    <td th:text="${emission.country.name}"></td>
+                    <td th:text="${emission.country.code}"></td>
+                    <td th:text="${emission.reportingYear}"></td>
+                    <td th:text="${emission.emissionKt}"></td>
+                    <td th:text="${emission.source}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </body>
 </html>
