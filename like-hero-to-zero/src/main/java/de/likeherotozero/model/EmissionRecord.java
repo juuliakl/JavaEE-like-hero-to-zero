@@ -37,7 +37,7 @@ public class EmissionRecord {
     private Integer reportingYear;
 
     @Column(name = "emission_kt", nullable = false, precision = 15, scale = 3)
-    private BigDecimal emissonKt;
+    private BigDecimal emissionKt;
 
     @Column(nullable = false, length = 255)
     private String source;
@@ -48,7 +48,7 @@ public class EmissionRecord {
     public EmissionRecord(Country country, Integer reportingYear, BigDecimal emissionKt, String source) {
         this.country = country;
         this.reportingYear = reportingYear;
-        this.emissonKt = emissionKt;
+        this.emissionKt = emissionKt;
         this.source = source;
     }
 
@@ -73,11 +73,11 @@ public class EmissionRecord {
     }
 
     public BigDecimal getEmissionKt() {
-        return emissonKt;
+        return emissionKt;
     }
 
     public void setEmissionKt(BigDecimal emissionKt) {
-        this.emissonKt = emissionKt;
+        this.emissionKt = emissionKt;
     }
 
     public String getSource() {
