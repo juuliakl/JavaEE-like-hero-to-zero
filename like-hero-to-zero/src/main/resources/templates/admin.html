@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verwaltung - Like Hero To Zero</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <h1>Verwaltungsbereich</h1>
+
+    <p>
+        Hier können berechtigte Personen später Emissionsdaten verwalten.
+    </p>
+
+    <a href="/">Zur öffentlichen Übersicht</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Abmelden</button>
+    </form>
+</body>
+</html>
