@@ -60,6 +60,20 @@ button:hover {
     background-color: #bac8be;
 }
 
+.login-button {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background-color: #0e4a27;
+    color: white;
+    text-decoration: none;
+}
+
+.login-button:hover {
+    background-color: #bac8be;
+    color: #123c25;
+}
+
 form a {
     color: #0e4a27;
 }
