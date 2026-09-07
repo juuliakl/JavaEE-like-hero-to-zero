@@ -2,6 +2,7 @@ package de.likeherotozero.service;
 
 import java.util.List;
 import java.util.Optional;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
 import org.springframework.stereotype.Service;
@@ -51,9 +52,42 @@ public class EmissionService {
 
         for (Country country : searchCountries(searchTerm)) {
             getLatestEmissionForCountry(country)
-                    .ifPresent(latestEmissions::add);
+                .ifPresent(latestEmissions::add);
         }
 
         return latestEmissions;
+    }
+
+    public EmissionRecord createEmission(
+        Long countryId,
+        Integer reportingYear,
+        BigDecimal emissionKt,
+        String source) {
+
+    if (countryId == null) {
+        throw new IllegalArgumentException("Bitte ein Land auswählen.");
+    }
+
+    if (reportingYear == null) {
+        throw new IllegalArgumentException("Bitte ein Berichtsjahr angeben.");
+    }
+
+    if (emissionKt == null || emissionKt.signum() < 0) {
+        throw new IllegalArgumentException("Der Emissionswert muss mindestens 0 sein.");
+    }
+
+    if (source == null || source.isBlank()) {
+        throw new IllegalArgumentException("Bitte eine Quelle angeben.");
+    }
+
+    Country country = countryRepository.findById(countryId)
+            .orElseThrow(() -> new IllegalArgumentException("Das Land wurde nicht gefunden."));
+
+    if (emissionRecordRepository.existsByCountryAndReportingYear(country, reportingYear)) {
+        throw new IllegalArgumentException("Für dieses Land und Jahr existiert bereits ein Emissionswert.");
+    }
+
+    EmissionRecord emissionRecord = new EmissionRecord(country, reportingYear, emissionKt, source.trim());
+        return emissionRecordRepository.save(emissionRecord);
     }
 }

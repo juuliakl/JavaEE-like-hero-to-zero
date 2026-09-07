@@ -13,6 +13,14 @@
         Hier können berechtigte Personen später Emissionsdaten verwalten.
     </p>
 
+    <p class="success-message" th:if="${param.created}">
+    Der Emissionswert wurde erfolgreich gespeichert.
+    </p>
+
+    <a class="login-button" href="/admin/emissions/new">
+        Neuen Emissionswert erfassen
+    </a>
+
     <a href="/">Zur öffentlichen Übersicht</a>
 
     <form th:action="@{/logout}" method="post">

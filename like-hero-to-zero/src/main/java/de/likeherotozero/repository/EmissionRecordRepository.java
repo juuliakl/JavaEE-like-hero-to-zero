@@ -8,5 +8,8 @@ import de.likeherotozero.model.Country;
 import de.likeherotozero.model.EmissionRecord;
 
 public interface EmissionRecordRepository extends JpaRepository<EmissionRecord, Long> {
+    
     Optional<EmissionRecord> findFirstByCountryOrderByReportingYearDesc(Country country);
+
+    boolean existsByCountryAndReportingYear(Country country, Integer reportingYear);
 }
