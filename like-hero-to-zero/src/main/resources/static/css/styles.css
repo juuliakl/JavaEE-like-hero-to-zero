@@ -138,6 +138,66 @@ td:last-child {
     overflow-wrap: anywhere;
 }
 
+.data-form {
+    display: grid;
+    gap: 18px;
+    max-width: 650px;
+    padding: 24px;
+    margin: 28px 0;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(31, 41, 51, 0.08);
+}
+
+.data-form div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.data-form label {
+    color: #123c25;
+    font-weight: bold;
+}
+
+.data-form input,
+.data-form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #bac8be;
+    border-radius: 6px;
+    background-color: white;
+    font: inherit;
+}
+
+.data-form input:focus,
+.data-form select:focus {
+    border-color: #0e4a27;
+    outline: 2px solid #bac8be;
+}
+
+.data-form button {
+    justify-self: start;
+}
+
+.error-message,
+.success-message {
+    max-width: 650px;
+    padding: 12px 14px;
+    border-radius: 6px;
+}
+
+.error-message {
+    border-left: 4px solid #a61b1b;
+    background-color: #fbeaea;
+    color: #7a1515;
+}
+.success-message {
+    border-left: 4px solid #0e4a27;
+    background-color: #e6f3eb;
+    color: #0e4a27;
+}
+
 @media (max-width: 700px) {
     body {
         padding: 24px 14px;
