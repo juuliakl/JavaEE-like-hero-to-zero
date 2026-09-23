@@ -5,8 +5,10 @@ import java.math.BigDecimal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import de.likeherotozero.service.EmissionService;
 
@@ -52,5 +54,17 @@ public class AdminController {
 
         return "emission-form";
         }
+    }
+
+    @PostMapping ("/admin/emissions/{id}/delete")
+    public String deleteEmission(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            emissionService.deleteEmission(id);
+
+            redirectAttributes.addFlashAttribute("successMessage", "Der Emissionswert wurde gelöscht.");
+        } catch (IllegalArgumentException exception) {
+            redirectAttributes.addFlashAttribute("errorMessage", exception.getMessage());
+        }
+        return "redirect:/admin";
     }
 }

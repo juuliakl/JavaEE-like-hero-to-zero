@@ -9,6 +9,18 @@
 <body>
     <h1>Verwaltungsbereich</h1>
 
+    <p
+        class="success-message"
+        th:if="${successMessage}"
+        th:text="${successMessage}">
+    </p>
+
+    <p
+        class="error-message"
+        th:if="${errorMessage}"
+        th:text="${errorMessage}">
+    </p>
+
     <p>
         Hier können berechtigte Personen später Emissionsdaten verwalten.
     </p>
@@ -37,6 +49,7 @@
                     <th>Berichtsjahr</th>
                     <th>CO₂-Ausstoß (kt)</th>
                     <th>Quelle</th>
+                    <th>Aktionen</th>
                 </tr>
             </thead>
             <tbody>
@@ -46,6 +59,18 @@
                     <td th:text="${emission.reportingYear}"></td>
                     <td th:text="${emission.emissionKt}"></td>
                     <td th:text="${emission.source}"></td>
+                    <td>
+                        <form
+                            class="delete-form"
+                            th:action="@{/admin/emissions/{id}/delete(id=${emission.id})}"
+                            method="post"
+                            onsubmit="return confirm('Diesen Emissionswert wirklich löschen?');">
+
+                            <button class="delete-button" type="submit">
+                                Löschen
+                            </button>
+                        </form>
+                    </td>
                 </tr>
             </tbody>
         </table>

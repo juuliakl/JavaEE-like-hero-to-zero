@@ -94,4 +94,11 @@ public class EmissionService {
     EmissionRecord emissionRecord = new EmissionRecord(country, reportingYear, emissionKt, source.trim());
         return emissionRecordRepository.save(emissionRecord);
     }
+
+    public void deleteEmission(Long emissionId) {
+        if (emissionId == null || !emissionRecordRepository.existsById(emissionId)) {
+            throw new IllegalArgumentException("Der Emissionswert wurde nicht gefunden.");
+        }
+        emissionRecordRepository.deleteById(emissionId);
+    }
 }

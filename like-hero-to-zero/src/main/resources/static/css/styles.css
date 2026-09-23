@@ -198,6 +198,21 @@ td:last-child {
     color: #0e4a27;
 }
 
+.delete-form {
+    display: inline;
+    margin: 0;
+}
+
+.delete-button {
+    padding: 8px 12px;
+    background-color: #a61b1b;
+    font-size: 0.9rem;
+}
+
+.delete-button:hover {
+    background-color: #7a1515;
+}
+
 @media (max-width: 700px) {
     body {
         padding: 24px 14px;
