@@ -1,6 +1,7 @@
 package de.likeherotozero.repository;
 
 import java.util.Optional;
+import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -12,4 +13,6 @@ public interface EmissionRecordRepository extends JpaRepository<EmissionRecord, 
     Optional<EmissionRecord> findFirstByCountryOrderByReportingYearDesc(Country country);
 
     boolean existsByCountryAndReportingYear(Country country, Integer reportingYear);
+
+    List<EmissionRecord> findAllByOrderByCountry_NameAscReportingYearDesc();
 }

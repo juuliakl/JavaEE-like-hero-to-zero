@@ -58,6 +58,10 @@ public class EmissionService {
         return latestEmissions;
     }
 
+    public List<EmissionRecord> getAllEmissions() {
+        return emissionRecordRepository.findAllByOrderByCountry_NameAscReportingYearDesc();
+    }
+
     public EmissionRecord createEmission(
         Long countryId,
         Integer reportingYear,

@@ -20,7 +20,8 @@ public class AdminController {
     }
 
     @GetMapping("/admin")
-    public String admin() {
+    public String admin(Model model) {
+        model.addAttribute("emissions", emissionService.getAllEmissions());
         return "admin";
     }
     
