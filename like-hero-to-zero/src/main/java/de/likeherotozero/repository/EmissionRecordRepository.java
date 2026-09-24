@@ -15,4 +15,6 @@ public interface EmissionRecordRepository extends JpaRepository<EmissionRecord, 
     boolean existsByCountryAndReportingYear(Country country, Integer reportingYear);
 
     List<EmissionRecord> findAllByOrderByCountry_NameAscReportingYearDesc();
+
+    boolean existsByCountryAndReportingYearAndIdNot(Country country, Integer reportingYear, Long id);
 }

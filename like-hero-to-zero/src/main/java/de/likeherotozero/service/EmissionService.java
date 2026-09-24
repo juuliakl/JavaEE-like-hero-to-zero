@@ -101,4 +101,45 @@ public class EmissionService {
         }
         emissionRecordRepository.deleteById(emissionId);
     }
+
+    public EmissionRecord getEmissionById(Long emissionId) {
+        if (emissionId == null) {
+            throw new IllegalArgumentException("Der Emissionswert wurde nicht gefunden");
+        }
+        return emissionRecordRepository.findById(emissionId).orElseThrow(() -> new IllegalArgumentException("Der Emissionswert wurde nicht gefunden."));
+    }
+
+    public EmissionRecord updateEmission(Long emissionId, Long countryId, Integer reportingYear, BigDecimal emissionKt, String source) {
+
+    EmissionRecord emissionRecord = getEmissionById(emissionId);
+
+    if (countryId == null) {
+        throw new IllegalArgumentException("Bitte ein Land auswählen.");
+    }
+
+    if (reportingYear == null) {
+        throw new IllegalArgumentException("Bitte ein Berichtsjahr angeben.");
+    }
+
+    if (emissionKt == null || emissionKt.signum() < 0) {
+        throw new IllegalArgumentException("Der Emissionswert muss mindestens 0 sein.");
+    }
+
+    if (source == null || source.isBlank()) {
+        throw new IllegalArgumentException("Bitte eine Quelle angeben.");
+    }
+
+    Country country = countryRepository.findById(countryId).orElseThrow(() -> new IllegalArgumentException("Das Land wurde nicht gefunden."));
+
+    if (emissionRecordRepository.existsByCountryAndReportingYearAndIdNot(country, reportingYear, emissionId)) {
+        throw new IllegalArgumentException("Für dieses Land und Jahr existiert bereits ein Emissionswert.");
+    }
+
+    emissionRecord.setCountry(country);
+    emissionRecord.setReportingYear(reportingYear);
+    emissionRecord.setEmissionKt(emissionKt);
+    emissionRecord.setSource(source.trim());
+
+    return emissionRecordRepository.save(emissionRecord);
+}
 }

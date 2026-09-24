@@ -213,6 +213,26 @@ td:last-child {
     background-color: #7a1515;
 }
 
+.action-cell {
+    white-space: nowrap;
+}
+
+.edit-button {
+    display: inline-block;
+    padding: 8px 12px;
+    margin-right: 6px;
+    border-radius: 6px;
+    background-color: #0e4a27;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.edit-button:hover {
+    background-color: #bac8be;
+    color: #123c25;
+}
+
 @media (max-width: 700px) {
     body {
         padding: 24px 14px;

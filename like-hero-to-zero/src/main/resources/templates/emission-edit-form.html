@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emissionswert bearbeiten - Like Hero To Zero</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <h1>Emissionswert bearbeiten</h1>
+
+    <p th:if="${errorMessage}"
+       class="error-message"
+       th:text="${errorMessage}">
+    </p>
+
+    <form class="data-form" th:action="@{/admin/emissions/{id}(id=${emissionId})}" method="post">
+
+        <div>
+            <label for="countryId">Land</label>
+            <select id="countryId" name="countryId" required>
+                <option
+                    th:each="country : ${countries}"
+                    th:value="${country.id}"
+                    th:text="${country.name + ' (' + country.code + ')'}"
+                    th:selected="${country.id == selectedCountryId}">
+                </option>
+            </select>
+        </div>
+
+        <div>
+            <label for="reportingYear">Berichtsjahr</label>
+            <input id="reportingYear" name="reportingYear" type="number" th:value="${reportingYear}" required>
+        </div>
+
+        <div>
+            <label for="emissionKt">CO₂-Ausstoß in Kilotonnen</label>
+            <input id="emissionKt" name="emissionKt" type="number" min="0" step="0.001" th:value="${emissionKt}" required>
+        </div>
+
+        <div>
+            <label for="source">Quelle</label>
+            <input id="source" name="source" type="text" maxlength="255" th:value="${source}" required>
+        </div>
+
+        <button type="submit">Änderungen speichern</button>
+    </form>
+
+    <a href="/admin">Abbrechen und zurück</a>
+</body>
+</html>
