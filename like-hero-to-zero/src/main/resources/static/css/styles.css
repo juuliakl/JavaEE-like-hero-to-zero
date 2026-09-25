@@ -26,6 +26,7 @@ h1 {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    margin-bottom: 24px;
 }
 
 .site-header h1 {
@@ -45,6 +46,29 @@ h1 {
 .login-button:hover {
     background-color: #bac8be;
     color: #123c25;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.secondary-button {
+    display: inline-block;
+    padding: 11px 17px;
+    border: 1px solid #0e4a27;
+    border-radius: 6px;
+    color: #0e4a27;
+    text-decoration: none;
+}
+
+.secondary-button:hover {
+    background-color: #dce9e0;
 }
 
 p {
@@ -245,6 +269,11 @@ td:last-child {
     .site-header {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
     }
 
     form {

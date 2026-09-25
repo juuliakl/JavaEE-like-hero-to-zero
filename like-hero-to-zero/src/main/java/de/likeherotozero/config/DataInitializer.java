@@ -28,7 +28,7 @@ public class DataInitializer implements CommandLineRunner{
             return;
         }
 
-                addCountryWithEmissions(
+        addCountryWithEmissions(
                 "AUT", "Österreich",
                 "62.6472", "58.4761", "58.0304");
 

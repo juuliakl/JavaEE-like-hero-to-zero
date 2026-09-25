@@ -7,7 +7,19 @@
     <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 <body>
-    <h1>Verwaltungsbereich</h1>
+    <header class="site-header">
+        <h1>Verwaltungsbereich</h1>
+            <div class="header-actions">
+                <a class="secondary-button" href="/">Öffentliche Übersicht</a>
+                <form class="logout-form" th:action="@{/logout}" method="post">
+                    <button type="submit">Abmelden</button>
+                </form>
+            </div>
+    </header>   
+
+    <a class="login-button" href="/admin/emissions/new">
+        Neuen Emissionswert erfassen
+    </a>
 
     <p
         class="success-message"
@@ -21,17 +33,9 @@
         th:text="${errorMessage}">
     </p>
 
-    <p>
-        Hier können berechtigte Personen später Emissionsdaten verwalten.
-    </p>
-
     <p class="success-message" th:if="${param.created}">
     Der Emissionswert wurde erfolgreich gespeichert.
     </p>
-
-    <a class="login-button" href="/admin/emissions/new">
-        Neuen Emissionswert erfassen
-    </a>
 
     <h2>Gespeicherte Emissionswerte</h2>
 
@@ -79,10 +83,5 @@
         </table>
     </div>
 
-    <a href="/">Zur öffentlichen Übersicht</a>
-
-    <form th:action="@{/logout}" method="post">
-        <button type="submit">Abmelden</button>
-    </form>
 </body>
 </html>
