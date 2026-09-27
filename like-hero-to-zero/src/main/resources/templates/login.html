@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anmelden - Like Hero To Zero</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Like Hero To Zero</h1>
+
+        <a class="secondary-button" href="/">Öffentliche Übersicht</a>
+    </header>
+    
+    <main class="login-container">
+        <section class="login-card">
+            <h2>Anmelden</h2>
+
+            <p>
+                Zugang für registrierte Wissenschaftler:innen und die Administration.
+            </p>
+
+            <p class="error-message" th:if="${param.error}">
+                Benutzername oder Passwort ist nicht korrekt.
+            </p>
+
+            <form class="login-form" th:action="@{/login}" method="post">
+                <div>
+                    <label for="username">Benutzername</label>
+                    <input id="username" name="username" type="text" autocomplete="username" required>
+                </div>
+
+                <div>
+                    <label for="password">Passwort</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+
+                <button type="submit">Anmelden</button>
+            </form>
+
+        </section>
+    </main>
+</body>
+</html>

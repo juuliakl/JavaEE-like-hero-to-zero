@@ -22,7 +22,7 @@ public class SecurityConfig {
 
         http
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/css/**", "/error").permitAll()
+                        .requestMatchers("/", "/login", "/css/**", "/error").permitAll()
 
                         .requestMatchers(HttpMethod.POST, "/admin/emissions/*/delete").hasRole("ADMIN")
                         .requestMatchers("/admin/**")
@@ -30,6 +30,7 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
+                        .loginPage("/login")
                         .defaultSuccessUrl("/admin", true)
                         .permitAll()
                 )
