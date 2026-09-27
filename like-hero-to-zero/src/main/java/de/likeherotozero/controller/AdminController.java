@@ -2,6 +2,7 @@ package de.likeherotozero.controller;
 
 import java.math.BigDecimal;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,8 +24,12 @@ public class AdminController {
     }
 
     @GetMapping("/admin")
-    public String admin(Model model) {
+    public String admin(Model model, Authentication authentication) {
         model.addAttribute("emissions", emissionService.getAllEmissions());
+
+        boolean isAdmin = authentication.getAuthorities().stream().anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
+        
+        model.addAttribute("isAdmin", isAdmin);
         return "admin";
     }
     

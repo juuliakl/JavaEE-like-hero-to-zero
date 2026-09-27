@@ -69,6 +69,7 @@
                         </a>
                         <form
                             class="delete-form"
+                            th:if="${isAdmin}"
                             th:action="@{/admin/emissions/{id}/delete(id=${emission.id})}"
                             method="post"
                             onsubmit="return confirm('Diesen Emissionswert wirklich löschen?');">

@@ -3,6 +3,7 @@ package de.likeherotozero.config;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -22,8 +23,9 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/css/**", "/error").permitAll()
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/research/**")
+
+                        .requestMatchers(HttpMethod.POST, "/admin/emissions/*/delete").hasRole("ADMIN")
+                        .requestMatchers("/admin/**")
                                 .hasAnyRole("RESEARCHER", "ADMIN")
                         .anyRequest().authenticated()
                 )
@@ -41,8 +43,9 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService(
-            @Value("${ADMIN_PASSWORD}") String adminPassword,
-            PasswordEncoder passwordEncoder) {
+                @Value("${ADMIN_PASSWORD}") String adminPassword,
+                @Value("${RESEARCHER_PASSWORD}") String researcherPassword,
+                PasswordEncoder passwordEncoder) {
 
         UserDetails admin = User.builder()
                 .username("admin")
@@ -50,7 +53,13 @@ public class SecurityConfig {
                 .roles("ADMIN")
                 .build();
 
-        return new InMemoryUserDetailsManager(admin);
+        UserDetails researcher = User.builder()
+                .username("researcher")
+                .password(passwordEncoder.encode(researcherPassword))
+                .roles("RESEARCHER")
+                .build();
+
+        return new InMemoryUserDetailsManager(admin, researcher);
     }
 
     @Bean
