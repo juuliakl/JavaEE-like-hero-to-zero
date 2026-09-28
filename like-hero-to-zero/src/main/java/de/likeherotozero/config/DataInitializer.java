@@ -1,18 +1,33 @@
 package de.likeherotozero.config;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.math.BigDecimal;
-import java.util.List;
+import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Optional;
 
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVParser;
+import org.apache.commons.csv.CSVRecord;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
 import de.likeherotozero.model.Country;
 import de.likeherotozero.model.EmissionRecord;
 import de.likeherotozero.repository.CountryRepository;
 import de.likeherotozero.repository.EmissionRecordRepository;
+import jakarta.transaction.Transactional;
 
 @Component
-public class DataInitializer implements CommandLineRunner{
+public class DataInitializer implements CommandLineRunner {
+    
+    private static final BigDecimal MT_TO_KT = BigDecimal.valueOf(1000);
+
+    private static final String SOURCE = "World Bank Open Data, EN.GHG.CO2.MT.CE.AR5";
 
     private final CountryRepository countryRepository;
     private final EmissionRecordRepository emissionRecordRepository;
@@ -23,79 +38,125 @@ public class DataInitializer implements CommandLineRunner{
     }
 
     @Override
-    public void run(String... args) {
-        if (countryRepository.count() > 0) {
+    @Transactional 
+    public void run(String... args) throws IOException {
+        
+        if (countryRepository.findByCodeIgnoreCase("ABW").isPresent()) {
             return;
         }
 
-        addCountryWithEmissions(
-                "AUT", "Österreich",
-                "62.6472", "58.4761", "58.0304");
+        Map<String, String> countries = loadCountries();
 
-        addCountryWithEmissions(
-                "CHE", "Schweiz",
-                "34.4805", "33.6661", "33.7321");
+        int importedCountries = 0;
+        int importedEmissions = 0;
 
-        addCountryWithEmissions(
-                "DEU", "Deutschland",
-                "658.0886", "589.6596", "579.9356");
+        ClassPathResource emissionsResource = new ClassPathResource("data/emissions.csv");
 
-        addCountryWithEmissions(
-                "ESP", "Spanien",
-                "238.6544", "220.9934", "220.0839");
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(emissionsResource.getInputStream(), StandardCharsets.UTF_8))) {
+            skipPreamble(reader);
 
-        addCountryWithEmissions(
-                "FRA", "Frankreich",
-                "307.6802", "284.1541", "274.4505");
+            CSVFormat format = CSVFormat.DEFAULT.builder()
+                .setHeader()
+                .setSkipHeaderRecord(true)
+                .setAllowMissingColumnNames(true)
+                .get();
+            
+            try (CSVParser parser = format.parse(reader)) {
+                for (CSVRecord record : parser) {
+                    String countryCode = record.get("Country Code").trim();
+                    String countryName = countries.get(countryCode);
 
-        addCountryWithEmissions(
-                "GBR", "Vereinigtes Königreich",
-                "324.9949", "304.7866", "292.4194");
+                    if (countryName == null) {
+                        continue;
+                    }
 
-        addCountryWithEmissions(
-                "ITA", "Italien",
-                "331.006", "304.3081", "299.2285");
+                    Optional<Country> existingCountry = countryRepository.findByCodeIgnoreCase(countryCode);
+                    Country country;
 
-        addCountryWithEmissions(
-                "NLD", "Niederlande",
-                "133.114", "122.9178", "118.7909");
+                    if (existingCountry.isPresent()) {
+                        country = existingCountry.get();
+                    } else {
+                        country = countryRepository.save(new Country(countryCode, countryName));
 
-        addCountryWithEmissions(
-                "POL", "Polen",
-                "307.9616", "280.6501", "276.0619");
+                        importedCountries++;
+                    }
 
-        addCountryWithEmissions(
-                "USA", "Vereinigte Staaten",
-                "4815.7665", "4618.2675", "4632.1649");
+                    importedEmissions += importYear(record, country, 2022);
+
+                    importedEmissions += importYear(record, country, 2023);
+
+                    importedEmissions += importYear(record, country, 2024);
+                }
+            }
+        }
+
+        System.out.println("CSV-Import abgeschlossen: " + importedCountries + " Länder und " + importedEmissions + " Emissionswerte hinzugefügt.");
+
     }
 
-    private void addCountryWithEmissions(String code, String name, String value2022Mt, String value2023Mt, String value2024Mt) {
-        Country country = countryRepository.save(
-                new Country(code, name));
+    private Map<String, String> loadCountries() throws IOException {
+        Map<String, String> countries = new LinkedHashMap<>();
 
-        BigDecimal conversionFactor = BigDecimal.valueOf(1000);
-        String source =
-                "World Bank Open Data, EN.GHG.CO2.MT.CE.AR5";
+        ClassPathResource countriesResource = new ClassPathResource("data/countries.csv");
 
-        emissionRecordRepository.saveAll(List.of(
-                new EmissionRecord(
-                        country,
-                        2022,
-                        new BigDecimal(value2022Mt)
-                                .multiply(conversionFactor),
-                        source),
-                new EmissionRecord(
-                        country,
-                        2023,
-                        new BigDecimal(value2023Mt)
-                                .multiply(conversionFactor),
-                        source),
-                new EmissionRecord(
-                        country,
-                        2024,
-                        new BigDecimal(value2024Mt)
-                                .multiply(conversionFactor),
-                        source)
-        ));
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(countriesResource.getInputStream(), StandardCharsets.UTF_8))) {
+            removeByteOrderMark(reader);
+
+            CSVFormat format = CSVFormat.DEFAULT.builder()
+                .setHeader()
+                .setSkipHeaderRecord(true)
+                .setAllowMissingColumnNames(true)
+                .get();
+            
+            try (CSVParser parser = format.parse(reader)) {
+                for (CSVRecord record : parser) {
+                    String region = record.get("Region").trim();
+
+                    if (!region.isBlank()) {
+                        String code = record.get("Country Code").trim();
+
+                        String name = record.get("TableName").trim();
+
+                        countries.put(code, name);
+                    }
+                }
+            }
+        }
+
+        return countries;
     }
-}
+
+    private int importYear(CSVRecord record, Country country, int reportingYear) {
+        String valueMt = record.get(String.valueOf(reportingYear)).trim();
+
+        if (valueMt.isBlank()) {
+            return 0;
+        }
+
+        if (emissionRecordRepository.existsByCountryAndReportingYear(country, reportingYear)) {
+            return 0;
+        }
+
+        BigDecimal emissionKt = new BigDecimal(valueMt).multiply(MT_TO_KT);
+
+        emissionRecordRepository.save(new EmissionRecord(country, reportingYear, emissionKt, SOURCE));
+
+        return 1;
+    }
+
+    private void skipPreamble(BufferedReader reader) throws IOException {
+        for (int line = 0; line < 4; line++) {
+            if (reader.readLine() == null) {
+                throw new IOException("Die Emissionsdatei besitzt keinen gültigen Tabellenkopf");
+            }
+        }
+    }
+
+    private void removeByteOrderMark(BufferedReader reader) throws IOException {
+        reader.mark(1);
+
+        if (reader.read() != '\uFEFF') {
+            reader.reset();
+        }
+    }
+}   

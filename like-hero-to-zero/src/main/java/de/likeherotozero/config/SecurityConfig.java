@@ -21,40 +21,40 @@ public class SecurityConfig {
             throws Exception {
 
         http
-                .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/login", "/css/**", "/error").permitAll()
+            .authorizeHttpRequests(authorize -> authorize
+                .requestMatchers("/", "/login", "/css/**", "/error").permitAll()
 
-                        .requestMatchers(HttpMethod.POST, "/admin/emissions/*/delete").hasRole("ADMIN")
-                        .requestMatchers("/admin/**")
-                                .hasAnyRole("RESEARCHER", "ADMIN")
-                        .anyRequest().authenticated()
-                )
-                .formLogin(form -> form
-                        .loginPage("/login")
-                        .defaultSuccessUrl("/admin", true)
-                        .permitAll()
-                )
-                .logout(logout -> logout
-                        .logoutSuccessUrl("/")
-                        .permitAll()
-                );
+                .requestMatchers(HttpMethod.POST, "/admin/emissions/*/delete").hasRole("ADMIN")
+                .requestMatchers("/admin/**")
+                .hasAnyRole("RESEARCHER", "ADMIN")
+                .anyRequest().authenticated()
+            )
+            .formLogin(form -> form
+                .loginPage("/login")
+                .defaultSuccessUrl("/admin", true)
+                .permitAll()
+            )
+            .logout(logout -> logout
+                .logoutSuccessUrl("/")
+                .permitAll()
+            );
 
         return http.build();
     }
 
     @Bean
     public UserDetailsService userDetailsService(
-                @Value("${ADMIN_PASSWORD}") String adminPassword,
-                @Value("${RESEARCHER_PASSWORD}") String researcherPassword,
-                PasswordEncoder passwordEncoder) {
+        @Value("${ADMIN_PASSWORD}") String adminPassword,
+        @Value("${RESEARCHER_PASSWORD}") String researcherPassword,
+        PasswordEncoder passwordEncoder) {
 
-        UserDetails admin = User.builder()
+            UserDetails admin = User.builder()
                 .username("admin")
                 .password(passwordEncoder.encode(adminPassword))
                 .roles("ADMIN")
                 .build();
 
-        UserDetails researcher = User.builder()
+            UserDetails researcher = User.builder()
                 .username("researcher")
                 .password(passwordEncoder.encode(researcherPassword))
                 .roles("RESEARCHER")
