@@ -2,6 +2,19 @@
 
 Webanwendung zur Anzeige weltweiter CO₂-Emissionsdaten, entwickelt im Rahmen einer Fallstudie. Die öffentliche Übersicht ist ohne Anmeldung erreichbar. Angemeldete Wissenschaftler können Emissionswerte erfassen und bearbeiten.
 
+## Technologie-Stack
+
+- Java 21
+- Spring Boot
+- Spring MVC
+- Thymeleaf
+- Spring Security
+- Spring Data JPA
+- Hibernate
+- MySQL
+- HTML & CSS
+- Apache Commons CSV
+
 ## Voraussetzungen
 
 - Java 21
